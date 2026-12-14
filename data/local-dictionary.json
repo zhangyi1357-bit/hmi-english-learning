@@ -607,6 +607,14 @@
     "The comfort threshold should be adjustable for different passengers.",
     "在这句话中，“adjustable”表示可调节。"
   ],
+  "adjusting": [
+    "/əˈd͡ʒʌstɪŋ/",
+    "动词：adjust",
+    "verb",
+    "For a low-risk request, such as adjusting the temperature, the assistant can make a reasonable interpretation and show a brief status message.",
+    "在这句话中，“adjusting”可理解为“adjust”。",
+    "https://en.wiktionary.org/wiki/adjusting"
+  ],
   "adjustment": [
     "/əˈd͡ʒʌst.mənt/",
     "名词：调整, 调节, 校正",
@@ -1004,6 +1012,13 @@
     "Alternative actions are useful when the first suggestion does not fit.",
     "当首个建议不合适时，替代操作很有用。"
   ],
+  "alternative input": [
+    "/待查/",
+    "替代输入；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
+  ],
   "alternative route": [
     "/ɔːlˈtɜːrnətɪv ruːt/",
     "备选路线；导航中可供选择的其他路线",
@@ -1109,6 +1124,13 @@
     "",
     "An ambiguous command needs clarification before execution.",
     "模糊指令在执行前需要澄清。"
+  ],
+  "ambiguous request": [
+    "/待查/",
+    "含糊请求；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
   ],
   "ambiguous voice command": [
     "/æmˈbɪɡjuəs vɔɪs kəˈmænd/",
@@ -1886,6 +1908,13 @@
     "",
     "Dialog state helps the assistant resume after navigation audio interrupts a request.",
     "在这句话中，“audio”可理解为“音频；声音输出通道”。"
+  ],
+  "audio cue": [
+    "/待查/",
+    "声音提示；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
   ],
   "audit": [
     "/ˈɔːdɪt/",
@@ -5157,6 +5186,13 @@
     "Confirmation design balances speed and safety.",
     "确认设计平衡速度与安全。"
   ],
+  "confirmation dialogue": [
+    "/待查/",
+    "确认对话；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
+  ],
   "confirmation ladder": [
     "/ˌkɑːnfərˈmeɪʃn ˈlædər/",
     "确认阶梯；按风险逐步提高确认强度的设计方法",
@@ -5198,6 +5234,13 @@
     "",
     "A confirmation step is necessary before changing a destination.",
     "更改目的地前需要确认步骤。"
+  ],
+  "confirmation strategy": [
+    "/ˌkɑːnfərˈmeɪʃn ˈstrætədʒi/",
+    "确认策略；决定何时以及如何复核语音意图的交互规则。",
+    "",
+    "The confirmation strategy should reflect the consequence of getting a command wrong.",
+    "确认策略应考虑指令出错可能带来的后果。"
   ],
   "confirmation threshold": [
     "/ˌkɑːnfərˈmeɪʃn ˈθreʃhoʊld/",
@@ -5518,6 +5561,13 @@
     "在这句话中，“contact”可理解为“联系, 交际, 熟人, 接触；接触, 联系；使接触”。",
     "https://github.com/skywind3000/ECDICT"
   ],
+  "contact name": [
+    "/待查/",
+    "联系人姓名；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
+  ],
   "contact priority": [
     "/ˈkɑːntækt praɪˈɔːrəti/",
     "联系人优先级；远程通知时不同照护者或紧急联系人的通知顺序",
@@ -5611,6 +5661,13 @@
     "",
     "Context preservation reduces confusion when the driver resumes a route search after a voice prompt.",
     "语音提示后驾驶员继续路线搜索时，上下文保留可以减少困惑。"
+  ],
+  "context retention": [
+    "/待查/",
+    "上下文保留；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
   ],
   "context signal": [
     "/ˈkɑːntekst ˈsɪɡnəl/",
@@ -6548,6 +6605,14 @@
     "A clear de-escalation path prevents the cockpit from sounding urgent after the hazard is controlled.",
     "清晰的降级路径能避免危险已受控后座舱仍显得紧急。"
   ],
+  "dead": [
+    "/dɛd/",
+    "形容词：死亡",
+    "adjective",
+    "A good recovery path treats an error as a moment to restore control, not as a dead end.",
+    "在这句话中，“dead”可理解为“死亡”。",
+    "https://en.wiktionary.org/wiki/dead"
+  ],
   "decide": [
     "/di'said/",
     "动词：决定, 判决",
@@ -7341,6 +7406,13 @@
     "",
     "Dialogue should have clear turn boundaries.",
     "在这句话中，“dialogue”表示“对话”。"
+  ],
+  "dialogue history": [
+    "/待查/",
+    "对话历史；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
   ],
   "dialogue state": [
     "/ˈdaɪəlɔːɡ steɪt/",
@@ -8305,6 +8377,13 @@
     "An eager controller may reduce user agency.",
     "在这句话中，eager 形容系统过于急切。"
   ],
+  "earcon": [
+    "/待查/",
+    "提示音；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
+  ],
   "early": [
     "/暂无音标/",
     "可结合智能座舱导航语境理解的英文词：“early”。",
@@ -8536,6 +8615,14 @@
     "在这句话中，“emphasis”可理解为“重点”。",
     "https://en.wiktionary.org/wiki/emphasis"
   ],
+  "end": [
+    "/ɛnd/",
+    "名词：结束",
+    "noun",
+    "A good recovery path treats an error as a moment to restore control, not as a dead end.",
+    "在这句话中，“end”可理解为“结束”。",
+    "https://en.wiktionary.org/wiki/end"
+  ],
   "ending": [
     "/ˈendɪŋ/",
     "结束；状态转换或反馈消失的终点",
@@ -8752,6 +8839,13 @@
     "",
     "The cockpit should translate an error code into useful guidance.",
     "座舱应把错误代码转化为有用引导。"
+  ],
+  "error message": [
+    "/待查/",
+    "错误提示；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
   ],
   "error recovery": [
     "/ˈerər rɪˈkʌvəri/",
@@ -11150,6 +11244,13 @@
     "Hands-free correction lets the driver say “no, the second option” while keeping eyes on the road.",
     "免手动纠错让驾驶员可以说“不，第二个选项”，同时保持视线在道路上。"
   ],
+  "hands-free interaction": [
+    "/待查/",
+    "免手操作；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
+  ],
   "hands-on": [
     "/ˌhændz ˈɒn/",
     "形容词：动手实践",
@@ -11551,6 +11652,21 @@
     "",
     "A high-confidence alert should escalate faster when no one responds.",
     "当无人响应时，高置信度告警应更快升级。"
+  ],
+  "high-consequence": [
+    "/暂无音标/",
+    "后果严重",
+    "",
+    "For a high-consequence action, such as calling a contact or changing a destination, it should confirm the intent before acting.",
+    "在这句话中，“high-consequence”可理解为“后果严重”。",
+    "https://en.wiktionary.org"
+  ],
+  "high-consequence action": [
+    "/待查/",
+    "高后果操作；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
   ],
   "high-impact": [
     "/haɪ ˈɪmpækt/",
@@ -12688,6 +12804,14 @@
     "",
     "Interpret should support a safer and clearer cockpit experience.",
     "在这句话中，“interpret”用于描述更安全、更清晰的座舱体验。"
+  ],
+  "interpretation": [
+    "/ɪnˌtɜːpɹəˈteɪʃən/",
+    "名词：翻譯，解釋",
+    "noun",
+    "For a low-risk request, such as adjusting the temperature, the assistant can make a reasonable interpretation and show a brief status message.",
+    "在这句话中，“interpretation”可理解为“翻譯，解釋”。",
+    "https://en.wiktionary.org/wiki/interpretation"
   ],
   "interrupt": [
     "/.intә'rʌpt/",
@@ -14806,6 +14930,13 @@
     "The cockpit uses media history to make privacy decisions easier to understand.",
     "座舱使用“media history”让隐私决策更容易理解。"
   ],
+  "media playback": [
+    "/待查/",
+    "媒体播放；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
+  ],
   "media preference": [
     "/media preference/",
     "媒体偏好",
@@ -15316,6 +15447,13 @@
     "",
     "The system should ask for the missing detail.",
     "在这句话中，“missing”表示“缺失的”。"
+  ],
+  "missing detail": [
+    "/待查/",
+    "缺失信息；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
   ],
   "mistake": [
     "/mɪˈsteɪk/",
@@ -16708,6 +16846,13 @@
     "The on-road state should limit nonessential dialogue.",
     "在路状态应限制非必要对话。"
   ],
+  "on-screen choice": [
+    "/待查/",
+    "屏幕选项；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
+  ],
   "once": [
     "/wʌns/",
     "一旦；当某个条件已经发生后",
@@ -17300,6 +17445,13 @@
     "A clarification prompt should mention the uncertain part of the command in plain language.",
     "在这句话中，“part”可理解为“部分, 局部, 零件, 要素, 等分, 职责, 角色, 部位；分开, 分离, 断绝, 区别, 分配；分开, 断裂, 分手；部分的, 局部的；部分地, 有些”。",
     "https://github.com/skywind3000/ECDICT"
+  ],
+  "partial result": [
+    "/待查/",
+    "部分识别结果；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
   ],
   "partner": [
     "/ˈpɑːrtnər/",
@@ -17965,6 +18117,14 @@
     "Short glance duration is a practical goal for notification copy, icon design, and placement.",
     "在这句话中，“placement”可理解为“放置, 布置, 工作安排, 编班, 定位球”。",
     "https://github.com/skywind3000/ECDICT"
+  ],
+  "placing": [
+    "/ˈpleɪsɪŋ/",
+    "动词：位",
+    "verb",
+    "Use intent confirmation before changing a destination or placing a call.",
+    "在这句话中，“placing”可理解为“位”。",
+    "https://en.wiktionary.org/wiki/placing"
   ],
   "plain": [
     "/pleɪn/",
@@ -19072,6 +19232,13 @@
     "The word product appears in today's OTA rollback learning text.",
     "在今天的 OTA 回滚学习文本中，“product”用于表达相关系统状态或用户影响。"
   ],
+  "product threshold": [
+    "/待查/",
+    "产品阈值；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
+  ],
   "profile": [
     "/'prәufail/",
     "名词：侧面, 轮廓, 传略；描绘...轮廓, 写...的传略",
@@ -19374,6 +19541,14 @@
     "When the confidence score is high and the task is low risk, the system may act directly and provide brief auditory feedback.",
     "在这句话中，“provide”可理解为“提供, 供应, 规定, 预备；作准备, 抚养, 规定”。",
     "https://github.com/skywind3000/ECDICT"
+  ],
+  "provided": [
+    "/pɹəˈvaɪdɪd/",
+    "连词：提供",
+    "conjunction",
+    "Good error recovery preserves the information the user has already provided.",
+    "在这句话中，“provided”可理解为“提供”。",
+    "https://en.wiktionary.org/wiki/provided"
   ],
   "provides": [
     "/prəˈvaɪdz/",
@@ -19984,6 +20159,14 @@
     "A handover cue should name the reason for the change and the expected driver action.",
     "在这句话中，“reason for the change”用于描述协同驾驶模式切换与边界提示。"
   ],
+  "reasonable": [
+    "/ˈɹiː.zə.nə.bəl/",
+    "形容词：合理 ;adj.有理",
+    "adjective",
+    "For a low-risk request, such as adjusting the temperature, the assistant can make a reasonable interpretation and show a brief status message.",
+    "在这句话中，“reasonable”可理解为“合理 ;adj.有理”。",
+    "https://en.wiktionary.org/wiki/reasonable"
+  ],
   "reasoning": [
     "/ˈriːzənɪŋ/",
     "推理；系统得出结论的依据和过程",
@@ -20487,6 +20670,13 @@
     "在这句话中，“regional”可理解为“地方的, 地域性的”。",
     "https://github.com/skywind3000/ECDICT"
   ],
+  "regional accent": [
+    "/待查/",
+    "地区口音；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
+  ],
   "registration": [
     "/ˌredʒɪˈstreɪʃn/",
     "配准；让虚拟元素与真实位置准确对应",
@@ -20793,6 +20983,13 @@
     "A repair phrase such as 'no, the rear zone' should update the task.",
     "像“不，是后排区域”这样的修正表达应更新任务。"
   ],
+  "repair prompt": [
+    "/rɪˈper prɑːmpt/",
+    "修复提示；帮助用户澄清或补充未识别信息的提示。",
+    "",
+    "A repair prompt should ask for the missing detail instead of restarting the dialogue.",
+    "修复提示应询问缺失信息，而不是让用户重新开始对话。"
+  ],
   "repeat": [
     "/rɪˈpiːt/",
     "重复；再次说出信息",
@@ -20828,6 +21025,13 @@
     "",
     "Repeated behavior is a signal, not full consent.",
     "重复行为是一种信号，不是完整同意。"
+  ],
+  "repeated request": [
+    "/待查/",
+    "重复请求；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
   ],
   "repeatedly": [
     "/rɪˈpiːtɪdli/",
@@ -20914,6 +21118,13 @@
     "",
     "Request clarity matters more than dramatic sound design.",
     "请求清晰度比戏剧化音效更重要。"
+  ],
+  "request context": [
+    "/待查/",
+    "请求上下文；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
   ],
   "requested": [
     "/rɪˈkwestɪd/",
@@ -21125,6 +21336,14 @@
     "在这句话中，“respond”可理解为“以...回答；回答, 响应, 回报, 有反应, 承担责任”。",
     "https://github.com/skywind3000/ECDICT"
   ],
+  "responding": [
+    "/暂无音标/",
+    "动词：响应",
+    "verb",
+    "Keep the dialogue state visible so users know whether the system is listening or responding.",
+    "在这句话中，“responding”可理解为“响应”。",
+    "https://en.wiktionary.org/wiki/responding"
+  ],
   "responds": [
     "/rɪˈspɑːndz/",
     "回应；respond 的第三人称单数形式",
@@ -21145,6 +21364,13 @@
     "",
     "Response latency can trigger escalation when the driver keeps looking away from the road.",
     "当驾驶员持续移开视线时，响应延迟可以触发警告升级。"
+  ],
+  "response state": [
+    "/待查/",
+    "响应状态；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
   ],
   "response timeout": [
     "/rɪˈspɑːns ˈtaɪmaʊt/",
@@ -22132,6 +22358,13 @@
     "",
     "A safe glance uses short labels, stable placement, and clear contrast for the most time-sensitive message.",
     "安全扫视会用短标签、稳定位置和清晰对比呈现最有时效性的消息。"
+  ],
+  "safe interaction": [
+    "/待查/",
+    "安全交互；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
   ],
   "safe moment": [
     "/safe moment/",
@@ -23716,6 +23949,13 @@
     "Shortest appears in today's predictive rerouting scenario.",
     "在今天的预测式改道场景中，“shortest”用于描述路线建议、确认或驾驶情境。"
   ],
+  "shortlist": [
+    "/待查/",
+    "候选列表；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
+  ],
   "should": [
     "/ʃud/",
     "动词：aux. 应该, 将要",
@@ -24502,6 +24742,13 @@
     "A spoken command can reveal private intent.",
     "在这句话中，“spoken command”可理解为“语音指令”。"
   ],
+  "spoken confirmation": [
+    "/待查/",
+    "语音确认；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
+  ],
   "spoken cue": [
     "/ˈspoʊkən kjuː/",
     "语音线索；通过口播提醒用户注意或行动的信息",
@@ -24911,6 +25158,13 @@
     "在这句话中，“steering-wheel”可理解为“方向盘, 舵轮”。",
     "https://github.com/skywind3000/ECDICT"
   ],
+  "steering-wheel control": [
+    "/待查/",
+    "方向盘控制；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
+  ],
   "steering-wheel pulse": [
     "/ˈstɪrɪŋ wiːl pʌls/",
     "方向盘脉冲；方向盘上的轻微触觉提示",
@@ -25056,6 +25310,14 @@
     "When traffic is light and the road is straight, a short climate adjustment or media choice may be acceptable.",
     "在这句话中，“straight”可理解为“直线, 直；直的, 笔直的, 正直的, 直接的, 连续的, 整齐的；直接地, 立即, 不断地”。",
     "https://github.com/skywind3000/ECDICT"
+  ],
+  "strategy": [
+    "/ˈstɹæt.ɪ.d͡ʒɪ/",
+    "名词：策略",
+    "noun",
+    "The confirmation strategy should reflect the consequence of getting a command wrong.",
+    "在这句话中，“strategy”可理解为“策略”。",
+    "https://en.wiktionary.org/wiki/strategy"
   ],
   "streams": [
     "/striːmz/",
@@ -26404,6 +26666,13 @@
     "在这句话中，“touch”可理解为“触觉, 碰, 触, 机灵, 轻触, 格调, 少许, 缺点, 弹力；接触, 触摸, 触及, 使接触, 达到, 涉及, 影响到, 使轻度受害, 感动；触摸, 接近, 涉及, 提到”。",
     "https://github.com/skywind3000/ECDICT"
   ],
+  "touch input": [
+    "/待查/",
+    "触控输入；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
+  ],
   "touch target": [
     "/tʌtʃ ˈtɑːrɡɪt/",
     "触控目标；用户在屏幕或控件上点击的区域",
@@ -27224,6 +27493,13 @@
     "",
     "Unnecessary detail should be removed from urgent voice prompts.",
     "紧急语音提示应去掉不必要细节。"
+  ],
+  "unnecessary interruption": [
+    "/待查/",
+    "不必要的打断；车载语音交互相关表达。",
+    "",
+    "Designers should make the next step clear in the interface.",
+    "设计师应在界面中明确下一步操作。"
   ],
   "unrelated": [
     "/ˌʌnrɪˈleɪtɪd/",
@@ -28290,6 +28566,13 @@
     "",
     "A short voice receipt helps the driver stay informed without reading a long screen.",
     "简短语音收据能让驾驶员无需阅读长屏幕也保持知情。"
+  ],
+  "voice recovery": [
+    "/vɔɪs rɪˈkʌvəri/",
+    "语音交互恢复；系统未能完成请求后引导用户继续操作的过程。",
+    "",
+    "A clear voice recovery path helps drivers finish a task without repeating the whole request.",
+    "清晰的语音交互恢复路径能帮助驾驶员完成任务，而不必重说整条指令。"
   ],
   "voice reply": [
     "/vɔɪs rɪˈplaɪ/",

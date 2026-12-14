@@ -1,5 +1,561 @@
 window.HMI_NOTES = [
   {
+    "id": "2026-12-14-voice-interaction-recovery",
+    "date": "2026-12-14",
+    "title": "Designing voice interaction recovery in the vehicle",
+    "topic": "车载语音交互的错误恢复与确认策略",
+    "suggestedTime": "25 分钟",
+    "summary": "学习座舱语音识别不确定时，如何根据操作风险选择确认方式、提出聚焦的修复问题，并提供安全的备用交互。本文为原创学习材料，无可靠外部来源链接。",
+    "words": [
+      {
+        "term": "voice recovery",
+        "phonetic": "/vɔɪs rɪˈkʌvəri/",
+        "meaning": "语音交互恢复；系统未能完成请求后引导用户继续操作的过程。",
+        "example": "A clear voice recovery path helps drivers finish a task without repeating the whole request.",
+        "chineseExample": "清晰的语音交互恢复路径能帮助驾驶员完成任务，而不必重说整条指令。"
+      },
+      {
+        "term": "recognition confidence",
+        "phonetic": "/ˌrekəɡˈnɪʃn ˈkɑːnfɪdəns/",
+        "meaning": "识别置信度；系统对语音识别结果可靠程度的估计。",
+        "example": "Show a confirmation only when recognition confidence falls below the product threshold.",
+        "chineseExample": "只有识别置信度低于产品设定阈值时才显示确认提示。"
+      },
+      {
+        "term": "repair prompt",
+        "phonetic": "/rɪˈper prɑːmpt/",
+        "meaning": "修复提示；帮助用户澄清或补充未识别信息的提示。",
+        "example": "A repair prompt should ask for the missing detail instead of restarting the dialogue.",
+        "chineseExample": "修复提示应询问缺失信息，而不是让用户重新开始对话。"
+      },
+      {
+        "term": "confirmation strategy",
+        "phonetic": "/ˌkɑːnfərˈmeɪʃn ˈstrætədʒi/",
+        "meaning": "确认策略；决定何时以及如何复核语音意图的交互规则。",
+        "example": "The confirmation strategy should reflect the consequence of getting a command wrong.",
+        "chineseExample": "确认策略应考虑指令出错可能带来的后果。"
+      },
+      {
+        "term": "fallback interaction",
+        "phonetic": "/ˈfɔːlbæk ˌɪntərˈækʃn/",
+        "meaning": "备用交互；语音不可用时提供的替代操作方式。",
+        "example": "Offer a fallback interaction when cabin noise makes speech input unreliable.",
+        "chineseExample": "当座舱噪声导致语音输入不可靠时，应提供备用交互方式。"
+      },
+      {
+        "term": "dialogue state",
+        "phonetic": "/ˈdaɪəlɔːɡ steɪt/",
+        "meaning": "对话状态；系统当前所处的语音交互阶段及已掌握的信息。",
+        "example": "Keep the dialogue state visible so users know whether the system is listening or responding.",
+        "chineseExample": "让对话状态清晰可见，使用户知道系统正在聆听还是回应。"
+      },
+      {
+        "term": "intent confirmation",
+        "phonetic": "/ɪnˈtent ˌkɑːnfərˈmeɪʃn/",
+        "meaning": "意图确认；系统向用户复核其理解的操作目的。",
+        "example": "Use intent confirmation before changing a destination or placing a call.",
+        "chineseExample": "更改目的地或拨打电话前，应先确认用户意图。"
+      },
+      {
+        "term": "error recovery",
+        "phonetic": "/ˈerər rɪˈkʌvəri/",
+        "meaning": "错误恢复；交互出错后帮助用户回到可继续操作状态的设计。",
+        "example": "Good error recovery preserves the information the user has already provided.",
+        "chineseExample": "良好的错误恢复会保留用户已经提供的信息。"
+      },
+      {
+        "term": "turn-taking",
+        "phonetic": "/ˈtɜːrn ˌteɪkɪŋ/",
+        "meaning": "轮次交替；用户与语音系统之间发言权的切换。",
+        "example": "A short earcon can make turn-taking clear without adding another spoken message.",
+        "chineseExample": "简短提示音可以明确语音轮次切换，无需再增加一句播报。"
+      },
+      {
+        "term": "multimodal feedback",
+        "phonetic": "/ˌmʌltiˈmoʊdl ˈfiːdbæk/",
+        "meaning": "多模态反馈；结合声音、视觉或触觉渠道传达系统状态。",
+        "example": "Multimodal feedback helps drivers notice a response while keeping their eyes on the road.",
+        "chineseExample": "多模态反馈能让驾驶员注意到系统回应，同时保持视线看向道路。"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "voice assistant",
+        "phonetic": "/待查/",
+        "meaning": "语音助手；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "speech recognition",
+        "phonetic": "/待查/",
+        "meaning": "语音识别；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "voice recovery",
+        "phonetic": "/待查/",
+        "meaning": "语音交互恢复；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "recognition confidence",
+        "phonetic": "/待查/",
+        "meaning": "识别置信度；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "repair prompt",
+        "phonetic": "/待查/",
+        "meaning": "修复提示；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "confirmation strategy",
+        "phonetic": "/待查/",
+        "meaning": "确认策略；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "fallback interaction",
+        "phonetic": "/待查/",
+        "meaning": "备用交互；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "dialogue state",
+        "phonetic": "/待查/",
+        "meaning": "对话状态；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "intent confirmation",
+        "phonetic": "/待查/",
+        "meaning": "意图确认；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "error recovery",
+        "phonetic": "/待查/",
+        "meaning": "错误恢复；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "turn-taking",
+        "phonetic": "/待查/",
+        "meaning": "轮次交替；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "multimodal feedback",
+        "phonetic": "/待查/",
+        "meaning": "多模态反馈；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "cabin noise",
+        "phonetic": "/待查/",
+        "meaning": "座舱噪声；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "contact name",
+        "phonetic": "/待查/",
+        "meaning": "联系人姓名；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "regional accent",
+        "phonetic": "/待查/",
+        "meaning": "地区口音；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "spoken command",
+        "phonetic": "/待查/",
+        "meaning": "口头指令；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "missing detail",
+        "phonetic": "/待查/",
+        "meaning": "缺失信息；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "partial result",
+        "phonetic": "/待查/",
+        "meaning": "部分识别结果；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "confidence threshold",
+        "phonetic": "/待查/",
+        "meaning": "置信度阈值；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "high-consequence action",
+        "phonetic": "/待查/",
+        "meaning": "高后果操作；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "low-risk action",
+        "phonetic": "/待查/",
+        "meaning": "低风险操作；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "visual confirmation",
+        "phonetic": "/待查/",
+        "meaning": "视觉确认；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "spoken confirmation",
+        "phonetic": "/待查/",
+        "meaning": "语音确认；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "on-screen choice",
+        "phonetic": "/待查/",
+        "meaning": "屏幕选项；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "shortlist",
+        "phonetic": "/待查/",
+        "meaning": "候选列表；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "destination search",
+        "phonetic": "/待查/",
+        "meaning": "目的地搜索；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "climate control",
+        "phonetic": "/待查/",
+        "meaning": "空调控制；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "media playback",
+        "phonetic": "/待查/",
+        "meaning": "媒体播放；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "phone call",
+        "phonetic": "/待查/",
+        "meaning": "电话呼叫；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "driver workload",
+        "phonetic": "/待查/",
+        "meaning": "驾驶员负荷；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "road attention",
+        "phonetic": "/待查/",
+        "meaning": "道路注意力；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "hands-free interaction",
+        "phonetic": "/待查/",
+        "meaning": "免手操作；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "manual control",
+        "phonetic": "/待查/",
+        "meaning": "手动控制；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "interaction cost",
+        "phonetic": "/待查/",
+        "meaning": "交互成本；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "repeated request",
+        "phonetic": "/待查/",
+        "meaning": "重复请求；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "dialogue history",
+        "phonetic": "/待查/",
+        "meaning": "对话历史；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "context retention",
+        "phonetic": "/待查/",
+        "meaning": "上下文保留；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "system response",
+        "phonetic": "/待查/",
+        "meaning": "系统响应；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "listening state",
+        "phonetic": "/待查/",
+        "meaning": "聆听状态；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "response state",
+        "phonetic": "/待查/",
+        "meaning": "响应状态；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "error message",
+        "phonetic": "/待查/",
+        "meaning": "错误提示；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "recovery path",
+        "phonetic": "/待查/",
+        "meaning": "恢复路径；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "alternative input",
+        "phonetic": "/待查/",
+        "meaning": "替代输入；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "touch input",
+        "phonetic": "/待查/",
+        "meaning": "触控输入；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "steering-wheel control",
+        "phonetic": "/待查/",
+        "meaning": "方向盘控制；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "audio cue",
+        "phonetic": "/待查/",
+        "meaning": "声音提示；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "earcon",
+        "phonetic": "/待查/",
+        "meaning": "提示音；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "visual cue",
+        "phonetic": "/待查/",
+        "meaning": "视觉提示；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "task completion",
+        "phonetic": "/待查/",
+        "meaning": "任务完成；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "user intent",
+        "phonetic": "/待查/",
+        "meaning": "用户意图；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "ambiguous request",
+        "phonetic": "/待查/",
+        "meaning": "含糊请求；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "safe interaction",
+        "phonetic": "/待查/",
+        "meaning": "安全交互；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "design review",
+        "phonetic": "/待查/",
+        "meaning": "设计评审；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "product threshold",
+        "phonetic": "/待查/",
+        "meaning": "产品阈值；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "confirmation dialogue",
+        "phonetic": "/待查/",
+        "meaning": "确认对话；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "unnecessary interruption",
+        "phonetic": "/待查/",
+        "meaning": "不必要的打断；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "request context",
+        "phonetic": "/待查/",
+        "meaning": "请求上下文；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      },
+      {
+        "term": "next action",
+        "phonetic": "/待查/",
+        "meaning": "下一步操作；车载语音交互相关表达。",
+        "example": "Designers should make the next step clear in the interface.",
+        "chineseExample": "设计师应在界面中明确下一步操作。"
+      }
+    ],
+    "longReadings": [
+      {
+        "title": "Recovering gracefully from voice interaction errors",
+        "text": "In a moving vehicle, voice interaction should help the driver complete a task with minimal visual effort. Yet speech recognition is never perfect. Cabin noise, regional accents, similar contact names, and incomplete commands can all reduce recognition confidence. The interface should respond in a way that matches both uncertainty and risk. For a low-risk request, such as adjusting the temperature, the assistant can make a reasonable interpretation and show a brief status message. For a high-consequence action, such as calling a contact or changing a destination, it should confirm the intent before acting. When information is missing, use a focused repair prompt: ask for the one detail needed to continue, and preserve the rest of the dialogue state. Avoid asking the driver to repeat the entire request. Make turn-taking visible and predictable through concise language, a subtle audio cue, and a clear listening indicator. If speech input fails again, offer a safe fallback interaction, such as a short list of likely choices or a steering-wheel control. Keep choices brief so the driver can stay focused on the road. In a design review, test recovery with interrupted speech, background conversation, and ambiguous place names. Measure whether drivers understand what the system heard, what it needs next, and how to complete the task without unnecessary effort. A good recovery path treats an error as a moment to restore control, not as a dead end.",
+        "translation": "在行驶中的车辆里，语音交互应帮助驾驶员以尽可能少的视线负担完成任务。但语音识别并非万无一失。座舱噪声、地区口音、相似的联系人姓名和不完整指令都会降低识别置信度。界面应同时根据不确定程度和操作风险作出回应。对于调节温度等低风险请求，助手可以合理推断并显示简短状态。对于拨打联系人或更改目的地等高后果操作，则应先确认意图再执行。信息缺失时，应提出聚焦的修复问题，只询问继续操作所需的一项信息，并保留对话状态中已有内容。避免要求驾驶员重复整条指令。通过简洁措辞、轻柔提示音和清晰的聆听指示，让轮次交替可见且可预测。如果语音再次失败，应提供安全的备用交互，例如简短候选列表或方向盘控制。选项应精简，帮助驾驶员专注道路。设计评审时，应测试语音被打断、背景交谈和含糊地名等情况，并评估驾驶员是否理解系统听到了什么、接下来需要什么，以及如何省力完成任务。良好的恢复路径会把错误当作恢复控制的机会，而不是死胡同。",
+        "source": {
+          "label": "原创学习材料；无外部来源链接",
+          "url": ""
+        }
+      }
+    ],
+    "sentenceBreakdowns": [
+      {
+        "sentence": "The interface should respond in a way that matches both uncertainty and risk.",
+        "translation": "界面应以同时匹配不确定程度和操作风险的方式作出回应。",
+        "points": [
+          "in a way that... 表示“以……的方式”。",
+          "both A and B 用于并列强调两个设计依据。"
+        ]
+      },
+      {
+        "sentence": "Ask for the one detail needed to continue, and preserve the rest of the dialogue state.",
+        "translation": "询问继续操作所需的一项信息，并保留对话状态中的其余内容。",
+        "points": [
+          "needed to continue 是后置修饰 detail 的过去分词短语。",
+          "preserve the rest 表示“保留其余部分”，可用于描述上下文连续性。"
+        ]
+      },
+      {
+        "sentence": "Avoid asking the driver to repeat the entire request.",
+        "translation": "避免要求驾驶员重复整条请求。",
+        "points": [
+          "avoid 后接动名词 asking。",
+          "ask someone to do something 表示“要求某人做某事”。"
+        ]
+      },
+      {
+        "sentence": "A good recovery path treats an error as a moment to restore control, not as a dead end.",
+        "translation": "良好的恢复路径把错误视为恢复控制的时机，而不是死胡同。",
+        "points": [
+          "treat A as B 表示“把 A 视为 B”。",
+          "a moment to do... 表示“做某事的时机”。"
+        ]
+      }
+    ],
+    "practiceSteps": [
+      {
+        "title": "核心词汇朗读",
+        "time": "5 分钟",
+        "description": "朗读十个词组和例句，练习 recovery、recognition、confirmation 的重音。"
+      },
+      {
+        "title": "全文跟读",
+        "time": "8 分钟",
+        "description": "逐句跟读长文，留意 Yet、When、If 引出的转折、条件和情境。"
+      },
+      {
+        "title": "重点句替换",
+        "time": "6 分钟",
+        "description": "用导航、空调或电话场景替换四个重点句中的名词与操作。"
+      },
+      {
+        "title": "设计评审口述",
+        "time": "6 分钟",
+        "description": "用英语说明识别失败时如何按风险分级确认，并设计一个不要求用户重说的修复提示。"
+      }
+    ],
+    "videos": []
+  },
+  {
     "id": "2026-11-12-assisted-driving-takeover-and-driver-readiness",
     "date": "2026-11-12",
     "title": "Assisted-driving takeover and driver readiness",
